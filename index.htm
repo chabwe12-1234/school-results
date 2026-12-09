@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ICU Zambia - 2026 Exam Results</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial; text-align: center; padding: 20px; background: #f2f2f2; }
+.box { background: #FFEB3B; padding: 20px; border-radius: 10px; font-weight: bold; max-width: 600px; margin: auto; }
+.login-box { background: white; padding: 25px; border-radius: 10px; max-width: 400px; margin: 20px auto; box-shadow: 0 0 10px #ccc; }
+input { width: 90%; padding: 12px; font-size: 16px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; text-align: center; }
+.button { display: inline-block; background: #0B5ED7; color: white; padding: 15px 25px; text-decoration: none; border-radius: 8px; margin: 10px; font-weight: bold; border: none; cursor: pointer; font-size: 16px; }
+iframe { width: 100%; max-width: 700px; height: 600px; border: none; margin-top: 20px; }
+#results { display: none; }
+</style>
+</head>
+<body>
+
+<h1>ICU Zambia</h1>
+
+<div class="box">
+*NOTICE:* 2026 Exam Results are out. Check your portal. Download in PDF format.<br><br>
+School re-opens on 10th January 2027.<br>
+All payments MUST be cleared in full before reporting.<br>
+No payment, no registration.
+</div>
+
+<div class="login-box" id="loginBox">
+<h2>Enter Student ID to View Results</h2>
+<p>Enter your Student ID below:</p>
+<input type="text" id="studentId" placeholder="e.g. 2024001234">
+<br>
+<button class="button" onclick="checkId()">View Results</button>
+<p id="error" style="color:red;"></p>
+</div>
+
+<div id="results">
+<h2>Welcome, Student ID: <span id="showId"></span></h2>
+<a class="button" href="https://drive.google.com/file/d/13NnOP4JE6Kj3qn2ew0D2Hqpoy0q4jfmR/view?usp=sharing" target="_blank">View Results PDF</a>
+<a class="button" href="https://drive.google.com/uc?export=download&id=13NnOP4JE6Kj3qn2ew0D2Hqpoy0q4jfmR">Download PDF</a>
+<br>
+<iframe src="https://drive.google.com/file/d/13NnOP4JE6Kj3qn2ew0D2Hqpoy0q4jfmR/preview"></iframe>
+</div>
+
+<script>
+function checkId() {
+  var id = document.getElementById("studentId").value.trim();
+  if (id === "") {
+    document.getElementById("error").innerText = "Please enter your Student ID first!";
+    return;
+  }
+  // If you want ONLY your ID to work, change the line below:
+  // Example: if (id !== "YOUR_ID_HERE") { error... return; }
+  
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("results").style.display = "block";
+  document.getElementById("showId").innerText = id;
+}
+</script>
+
+<p>© 2026 ICU Zambia</p>
+
+</body>
+</html>
